@@ -1,0 +1,328 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0b14">
+  <title>Value Lists — TRADEXA</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .value-page {
+      min-height: 100vh;
+      padding: 35px 7%;
+    }
+
+    .value-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 55px;
+    }
+
+    .value-intro {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .value-intro h1 {
+      font: 800 clamp(30px,5vw,45px) Manrope,sans-serif;
+      margin-top: 12px;
+    }
+
+    .value-intro p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 10px;
+    }
+
+    .value-search {
+      max-width: 620px;
+      margin: 25px auto;
+    }
+
+    .value-search input {
+      width: 100%;
+      padding: 16px 18px;
+      color: white;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      outline: none;
+      font: 13px "DM Sans",sans-serif;
+    }
+
+    .value-search input:focus {
+      border-color: var(--purple);
+    }
+
+    .game-selector {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 25px 0 35px;
+    }
+
+    .game-button {
+      padding: 10px 17px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font: 700 11px "DM Sans",sans-serif;
+      cursor: pointer;
+    }
+
+    .game-button.active {
+      background: #9065ff22;
+      color: #c5afff;
+      border-color: #9065ff77;
+    }
+
+    .value-panel {
+      max-width: 1050px;
+      margin: auto;
+      padding: 23px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 14px;
+    }
+
+    .value-panel-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .value-panel-heading h2 {
+      font: 700 16px Manrope,sans-serif;
+    }
+
+    .value-panel-heading span {
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .value-table-wrap {
+      overflow-x: auto;
+    }
+
+    .value-table {
+      width: 100%;
+      min-width: 580px;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .value-table th,
+    .value-table td {
+      padding: 15px 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 11px;
+    }
+
+    .value-table th {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .value-table td {
+      color: #e9e5f5;
+    }
+
+    .value-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .item-name {
+      font-weight: 700;
+    }
+
+    .item-value {
+      color: #b69aff !important;
+      font-weight: 800;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 55px 20px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .empty-state strong {
+      display: block;
+      color: white;
+      font: 700 16px Manrope,sans-serif;
+      margin-bottom: 8px;
+    }
+
+    .value-disclaimer {
+      max-width: 850px;
+      margin: 25px auto;
+      text-align: center;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    @media(max-width:550px) {
+      .value-page {
+        padding: 22px 5%;
+      }
+
+      .value-header {
+        margin-bottom: 40px;
+      }
+
+      .value-panel {
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="value-page">
+    <header class="value-header">
+      <a class="brand" href="index.html">
+        <span class="brand-icon">T</span>
+        <span>TRADEXA</span>
+      </a>
+      <a href="profile.html" class="button button-secondary">My Account</a>
+    </header>
+
+    <section class="value-intro">
+      <span class="section-label">ITEM DATABASE</span>
+      <h1>Trading Value Lists</h1>
+      <p>Search items, explore their values, and compare trading information.</p>
+
+      <div class="value-search">
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Search for an item..."
+          autocomplete="off">
+      </div>
+
+      <div class="game-selector">
+        <button class="game-button active" data-game="all">All Games</button>
+        <button class="game-button" data-game="adopt-me">Adopt Me!</button>
+        <button class="game-button" data-game="mm2">Murder Mystery 2</button>
+        <button class="game-button" data-game="pet-simulator">Pet Simulator</button>
+        <button class="game-button" data-game="other">Other Games</button>
+      </div>
+    </section>
+
+    <section class="value-panel">
+      <div class="value-panel-heading">
+        <h2>Item Database</h2>
+        <span id="resultCount">0 items</span>
+      </div>
+
+      <div class="value-table-wrap">
+        <table class="value-table">
+          <thead>
+            <tr>
+              <th>ITEM</th>
+              <th>GAME</th>
+              <th>VALUE</th>
+              <th>RARITY</th>
+              <th>DEMAND</th>
+            </tr>
+          </thead>
+          <tbody id="itemRows"></tbody>
+        </table>
+      </div>
+
+      <div class="empty-state" id="emptyState">
+        <strong>No items available yet</strong>
+        The TRADEXA item database is waiting for verified item records.
+      </div>
+    </section>
+
+    <p class="value-disclaimer">
+      Item values are informational estimates, not guaranteed trading prices.
+      Always review offers carefully. TRADEXA is an independent community project
+      and is not affiliated with Roblox Corporation.
+    </p>
+  </main>
+
+  <script>
+    const searchInput = document.getElementById("searchInput");
+    const itemRows = document.getElementById("itemRows");
+    const emptyState = document.getElementById("emptyState");
+    const resultCount = document.getElementById("resultCount");
+
+    // No invented item values or fake listings.
+    // Real records will be connected to the database later.
+    const items = [];
+
+    let selectedGame = "all";
+
+    function renderItems() {
+      const search = searchInput.value.trim().toLowerCase();
+
+      const filtered = items.filter(item => {
+        const matchesGame =
+          selectedGame === "all" || item.game === selectedGame;
+
+        const matchesSearch =
+          item.name.toLowerCase().includes(search);
+
+        return matchesGame && matchesSearch;
+      });
+
+      itemRows.replaceChildren();
+
+      filtered.forEach(item => {
+        const row = document.createElement("tr");
+
+        [
+          item.name,
+          item.gameName,
+          item.value,
+          item.rarity,
+          item.demand
+        ].forEach((value, index) => {
+          const cell = document.createElement("td");
+          cell.textContent = value;
+
+          if (index === 0) cell.className = "item-name";
+          if (index === 2) cell.className = "item-value";
+
+          row.appendChild(cell);
+        });
+
+        itemRows.appendChild(row);
+      });
+
+      resultCount.textContent = filtered.length +
+        (filtered.length === 1 ? " item" : " items");
+
+      emptyState.hidden = filtered.length > 0;
+    }
+
+    searchInput.addEventListener("input", renderItems);
+
+    document.querySelectorAll(".game-button").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".game-button").forEach(item => {
+          item.classList.remove("active");
+        });
+
+        button.classList.add("active");
+        selectedGame = button.dataset.game;
+        renderItems();
+      });
+    });
+
+    renderItems();
+  </script>
+
+</body>
+</html>

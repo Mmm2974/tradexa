@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d1c">
+  <title>Marketplace — TRADEXA</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .page { max-width: 1050px; margin: 40px auto; padding: 20px; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0; }
+    .toolbar input, .toolbar select { flex: 1; min-width: 180px; padding: 13px; border: 1px solid #514568; border-radius: 9px; background: #191426; color: white; }
+    .listing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+    .listing { background: #191426; border: 1px solid #39304f; border-radius: 15px; padding: 22px; }
+    .empty { grid-column: 1 / -1; text-align: center; padding: 45px 20px; background: #191426; border: 1px dashed #514568; border-radius: 15px; color: #b9aecb; }
+    .notice { font-size: 13px; color: #b9aecb; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <a class="logo" href="index.html">TRADEXA</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="value-list.html">Value List</a>
+      <a href="trades.html">My Trades</a>
+      <a href="profile.html">Profile</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <p class="eyebrow">COMMUNITY TRADING</p>
+    <h1>Marketplace</h1>
+    <p>Discover trading listings from the TRADEXA community.</p>
+
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Search listings..." disabled>
+      <select id="category" disabled>
+        <option>All Categories</option>
+        <option>Adopt Me</option>
+        <option>Grow a Garden</option>
+        <option>Other Games</option>
+      </select>
+    </div>
+
+    <section class="listing-grid" id="listings">
+      <div class="empty">
+        <h2>Marketplace Coming Soon</h2>
+        <p>Community listings will appear here after the marketplace database and posting system are connected.</p>
+        <a class="btn btn-primary" href="trades.html">View My Trades</a>
+      </div>
+    </section>
+
+    <p class="notice">
+      Listings, search filters, user profiles, reporting, and trade requests are not active yet. No fake listings or users are displayed.
+    </p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d1c">
+  <title>My Trades — TRADEXA</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .page { max-width: 950px; margin: 40px auto; padding: 20px; }
+    .panel { background: #191426; border: 1px solid #39304f; border-radius: 16px; padding: 22px; margin-top: 20px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0; }
+    .tab { padding: 10px 16px; border: 1px solid #514568; border-radius: 9px; color: #d8cce8; background: #191426; cursor: pointer; }
+    .tab.active { background: #7046b8; color: white; border-color: #7046b8; }
+    .empty { padding: 35px 15px; text-align: center; color: #aaa0bd; }
+    .notice { color: #b9aecb; font-size: 13px; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <a class="logo" href="index.html">TRADEXA</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="value-list.html">Value List</a>
+      <a href="profile.html">Profile</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <p class="eyebrow">TRADE MANAGEMENT</p>
+    <h1>My Trades</h1>
+    <p>Manage your trade activity in one place.</p>
+
+    <div class="tabs">
+      <button class="tab active" data-filter="all">All Trades</button>
+      <button class="tab" data-filter="sent">Sent</button>
+      <button class="tab" data-filter="received">Received</button>
+      <button class="tab" data-filter="completed">Completed</button>
+    </div>
+
+    <section class="panel">
+      <div class="empty">
+        <h2 id="empty-title">No trades yet</h2>
+        <p id="empty-description">Your trade activity will appear here when the trade system is connected.</p>
+        <a class="btn btn-primary" href="trade-calculator.html">Open Trade Calculator</a>
+      </div>
+    </section>
+
+    <p class="notice">
+      Trade creation, confirmations, status updates, and trade history will be connected to the TRADEXA database in a later development phase. No sample trades are displayed.
+    </p>
+  </main>
+
+  <script>
+    const descriptions = {
+      all: ["No trades yet", "Your trade activity will appear here."],
+      sent: ["No sent trades", "Trade offers you send will appear here."],
+      received: ["No received trades", "Trade offers sent to you will appear here."],
+      completed: ["No completed trades", "Your completed trades will appear here."]
+    };
+
+    document.querySelectorAll(".tab").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(tab => tab.classList.remove("active"));
+        button.classList.add("active");
+
+        const content = descriptions[button.dataset.filter];
+        document.getElementById("empty-title").textContent = content[0];
+        document.getElementById("empty-description").textContent = content[1];
+      });
+    });
+  </script>
+</body>
+</html>

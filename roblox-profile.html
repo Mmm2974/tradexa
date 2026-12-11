@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d1c">
+  <title>Roblox Profile — TRADEXA</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .page { max-width: 720px; margin: 45px auto; padding: 20px; }
+    .panel { background: #191426; border: 1px solid #39304f; border-radius: 16px; padding: 24px; }
+    .panel input { width: 100%; box-sizing: border-box; margin: 12px 0; padding: 14px; border: 1px solid #514568; border-radius: 9px; background: #100d1c; color: white; }
+    .notice { background: #241d35; border-radius: 10px; padding: 14px; color: #c9bddb; font-size: 14px; line-height: 1.6; }
+    .status { margin-top: 16px; color: #c9bddb; }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <a class="logo" href="index.html">TRADEXA</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="profile.html">Profile</a>
+      <a href="value-list.html">Value List</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <p class="eyebrow">ACCOUNT CONNECTION</p>
+    <h1>Connect Roblox Profile</h1>
+    <p>Link your public Roblox profile to your TRADEXA account.</p>
+
+    <section class="panel">
+      <h2>Roblox Username</h2>
+      <p class="notice">
+        Enter your public Roblox username only. TRADEXA will never request your Roblox password, security code, cookie, or login token.
+      </p>
+
+      <form id="roblox-form">
+        <label for="roblox-username">Your Roblox username</label>
+        <input
+          id="roblox-username"
+          type="text"
+          placeholder="Enter Roblox username"
+          minlength="3"
+          maxlength="20"
+          pattern="[A-Za-z0-9_]+"
+          autocomplete="off"
+          required
+        >
+        <button class="btn btn-primary" type="submit">Check Username</button>
+      </form>
+
+      <p class="status" id="status" aria-live="polite">
+        Roblox profile lookup is not connected yet.
+      </p>
+    </section>
+
+    <p class="notice" style="margin-top:20px">
+      <strong>Important:</strong> Username checking and profile verification will be connected through Roblox's public profile services in a later development step. Submitting here does not connect or verify your account yet.
+    </p>
+  </main>
+
+  <script>
+    document.getElementById("roblox-form").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const username = document.getElementById("roblox-username").value.trim();
+      const status = document.getElementById("status");
+
+      if (!/^[A-Za-z0-9_]{3,20}$/.test(username)) {
+        status.textContent = "Please enter a valid Roblox username.";
+        return;
+      }
+
+      status.textContent =
+        "Username format looks valid. Roblox profile lookup is not connected yet, so this profile has not been verified or saved.";
+    });
+  </script>
+</body>
+</html>

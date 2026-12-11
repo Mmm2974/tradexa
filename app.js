@@ -58,8 +58,7 @@
           data: {
             display_name: displayName
           },
-          emailRedirectTo: window.location.origin +
-            window.location.pathname
+          emailRedirectTo: "https://mmm2974.github.io/tradexa/auth.html"
         }
       });
     },

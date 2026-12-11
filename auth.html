@@ -1,0 +1,395 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0b14">
+  <title>Account Access — TRADEXA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .auth-page {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 35px 18px;
+      background:
+        radial-gradient(ellipse at 50% 0%, #7548c52b, transparent 55%),
+        var(--bg);
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 440px;
+      padding: 35px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: #141321;
+      box-shadow: 0 25px 80px #0007;
+    }
+
+    .auth-brand {
+      justify-content: center;
+      margin-bottom: 30px;
+    }
+
+    .auth-heading {
+      text-align: center;
+      margin-bottom: 27px;
+    }
+
+    .auth-heading h1 {
+      font: 800 29px Manrope, sans-serif;
+      margin-top: 10px;
+    }
+
+    .auth-heading p {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 8px;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 5px;
+      background: #0d0d18;
+      border-radius: 10px;
+      margin-bottom: 25px;
+    }
+
+    .auth-tab {
+      padding: 11px;
+      border: 0;
+      border-radius: 7px;
+      color: var(--muted);
+      background: transparent;
+      font: 700 12px "DM Sans", sans-serif;
+      cursor: pointer;
+    }
+
+    .auth-tab.active {
+      color: white;
+      background: #7954d8;
+    }
+
+    .auth-form {
+      display: grid;
+      gap: 15px;
+    }
+
+    .auth-form label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+
+    .auth-form input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      outline: none;
+      background: #0d0d18;
+      color: white;
+      font: 13px "DM Sans", sans-serif;
+    }
+
+    .auth-form input:focus {
+      border-color: var(--purple);
+    }
+
+    .auth-submit {
+      width: 100%;
+      border: 0;
+      margin-top: 5px;
+      font: 700 13px "DM Sans", sans-serif;
+    }
+
+    .auth-message {
+      display: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    .auth-message.show {
+      display: block;
+    }
+
+    .auth-message.error {
+      color: #ffaaaa;
+      background: #ff55551a;
+    }
+
+    .auth-message.success {
+      color: #a9f0c1;
+      background: #36c77a18;
+    }
+
+    .auth-extra {
+      display: flex;
+      justify-content: center;
+      margin-top: 18px;
+    }
+
+    .text-button {
+      border: 0;
+      background: transparent;
+      color: #b49aff;
+      font: 600 11px "DM Sans", sans-serif;
+      cursor: pointer;
+    }
+
+    .auth-back {
+      display: block;
+      text-align: center;
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 25px;
+    }
+
+    .auth-back:hover {
+      color: white;
+    }
+
+    .auth-disclaimer {
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.6;
+      text-align: center;
+      margin-top: 22px;
+    }
+
+    @media(max-width:480px) {
+      .auth-card {
+        padding: 25px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="auth-page">
+    <section class="auth-card">
+
+      <a class="brand auth-brand" href="index.html">
+        <span class="brand-icon">T</span>
+        <span>TRADEXA</span>
+      </a>
+
+      <div class="auth-heading">
+        <span class="section-label">YOUR ACCOUNT</span>
+        <h1 id="authTitle">Welcome back.</h1>
+        <p id="authSubtitle">Sign in to continue to TRADEXA.</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="loginTab" type="button">
+          Log In
+        </button>
+        <button class="auth-tab" id="signupTab" type="button">
+          Create Account
+        </button>
+      </div>
+
+      <div id="authMessage" class="auth-message"></div>
+
+      <form id="authForm" class="auth-form">
+
+        <div id="nameField" hidden>
+          <label for="displayName">Display Name</label>
+          <input
+            id="displayName"
+            type="text"
+            maxlength="40"
+            placeholder="Your display name"
+            autocomplete="name">
+        </div>
+
+        <div>
+          <label for="email">Email Address</label>
+          <input
+            id="email"
+            type="email"
+            placeholder="you@example.com"
+            autocomplete="email"
+            required>
+        </div>
+
+        <div>
+          <label for="password">Password</label>
+          <input
+            id="password"
+            type="password"
+            placeholder="At least 8 characters"
+            minlength="8"
+            autocomplete="current-password"
+            required>
+        </div>
+
+        <button class="button button-primary auth-submit" id="submitButton" type="submit">
+          Log In →
+        </button>
+
+      </form>
+
+      <div class="auth-extra" id="forgotArea">
+        <button class="text-button" id="forgotButton" type="button">
+          Forgot your password?
+        </button>
+      </div>
+
+      <p class="auth-disclaimer">
+        Never enter your Roblox password, cookies, or security tokens
+        into TRADEXA. Your Roblox account connection will use your
+        public username only.
+      </p>
+
+      <a href="index.html" class="auth-back">← Back to homepage</a>
+
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+
+  <script>
+    const form = document.getElementById("authForm");
+    const loginTab = document.getElementById("loginTab");
+    const signupTab = document.getElementById("signupTab");
+    const nameField = document.getElementById("nameField");
+    const displayName = document.getElementById("displayName");
+    const email = document.getElementById("email");
+    const password = document.getElementById("password");
+    const message = document.getElementById("authMessage");
+    const submitButton = document.getElementById("submitButton");
+    const title = document.getElementById("authTitle");
+    const subtitle = document.getElementById("authSubtitle");
+    const forgotArea = document.getElementById("forgotArea");
+
+    let mode = "login";
+
+    function showMessage(text, type) {
+      message.textContent = text;
+      message.className = "auth-message show " + type;
+    }
+
+    function setMode(nextMode) {
+      mode = nextMode;
+      message.className = "auth-message";
+
+      const isSignup = mode === "signup";
+
+      loginTab.classList.toggle("active", !isSignup);
+      signupTab.classList.toggle("active", isSignup);
+      nameField.hidden = !isSignup;
+      displayName.required = isSignup;
+      forgotArea.hidden = isSignup;
+
+      title.textContent = isSignup ? "Create your account." : "Welcome back.";
+      subtitle.textContent = isSignup
+        ? "Join the TRADEXA community."
+        : "Sign in to continue to TRADEXA.";
+
+      submitButton.textContent = isSignup
+        ? "Create Account →"
+        : "Log In →";
+
+      password.autocomplete = isSignup ? "new-password" : "current-password";
+    }
+
+    loginTab.addEventListener("click", () => setMode("login"));
+    signupTab.addEventListener("click", () => setMode("signup"));
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      submitButton.disabled = true;
+      submitButton.textContent = "Please wait...";
+      message.className = "auth-message";
+
+      try {
+        if (!window.TRADEXA) {
+          throw new Error("Account service could not load. Refresh the page.");
+        }
+
+        if (mode === "signup") {
+          const name = displayName.value.trim();
+
+          if (!name) {
+            throw new Error("Please enter a display name.");
+          }
+
+          const { data, error } = await window.TRADEXA.signUp(
+            email.value.trim(),
+            password.value,
+            name
+          );
+
+          if (error) throw error;
+
+          if (data.session) {
+            showMessage("Account created! Redirecting...", "success");
+            window.location.href = "profile.html";
+          } else {
+            showMessage(
+              "Registration received. Check your email for a confirmation link before logging in.",
+              "success"
+            );
+          }
+
+        } else {
+          const { data, error } = await window.TRADEXA.signIn(
+            email.value.trim(),
+            password.value
+          );
+
+          if (error) throw error;
+
+          if (data.session) {
+            showMessage("Login successful. Redirecting...", "success");
+            window.location.href = "profile.html";
+          }
+        }
+
+      } catch (error) {
+        showMessage(error.message || "Something went wrong.", "error");
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent =
+          mode === "signup" ? "Create Account →" : "Log In →";
+      }
+    });
+
+    document.getElementById("forgotButton").addEventListener("click", async () => {
+      const address = email.value.trim();
+
+      if (!address) {
+        showMessage("Enter your email address first.", "error");
+        return;
+      }
+
+      try {
+        const { error } = await window.TRADEXA.resetPassword(address);
+
+        if (error) throw error;
+
+        showMessage(
+          "If an account exists for that email, a password reset link will be sent.",
+          "success"
+        );
+      } catch (error) {
+        showMessage(error.message || "Could not request a reset.", "error");
+      }
+    });
+  </script>
+
+</body>
+</html>

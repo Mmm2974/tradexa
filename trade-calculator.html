@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d1c">
+  <title>Trade Calculator — TRADEXA</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .calculator { max-width: 950px; margin: 35px auto; padding: 20px; }
+    .trade-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .trade-side { padding: 22px; border: 1px solid #39304f; border-radius: 16px; background: #191426; }
+    .trade-side h2 { margin-top: 0; }
+    .item-slot { min-height: 110px; margin: 15px 0; padding: 18px; border: 1px dashed #62547f; border-radius: 12px; text-align: center; color: #aaa0bd; }
+    .value { font-size: 25px; font-weight: 800; margin: 12px 0; }
+    .result { margin-top: 20px; padding: 20px; border-radius: 14px; background: #211a32; text-align: center; }
+    .notice { color: #b9aecb; font-size: 13px; line-height: 1.6; }
+    @media(max-width:650px) { .trade-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <a class="logo" href="index.html">TRADEXA</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="value-list.html">Value List</a>
+      <a href="profile.html">Profile</a>
+    </nav>
+  </header>
+
+  <main class="calculator">
+    <p class="eyebrow">TRADING TOOLS</p>
+    <h1>Trade Calculator</h1>
+    <p class="notice">Compare the total values of both sides of a trade. Real item values will appear when the item database is connected.</p>
+
+    <div class="trade-grid">
+      <section class="trade-side">
+        <h2>Your Offer</h2>
+        <div class="item-slot">No items added yet</div>
+        <label for="your-value">Your total value</label>
+        <input id="your-value" type="number" min="0" step="any" placeholder="Enter total value">
+        <div class="value" id="your-total">0</div>
+      </section>
+
+      <section class="trade-side">
+        <h2>Their Offer</h2>
+        <div class="item-slot">No items added yet</div>
+        <label for="their-value">Their total value</label>
+        <input id="their-value" type="number" min="0" step="any" placeholder="Enter total value">
+        <div class="value" id="their-total">0</div>
+      </section>
+    </div>
+
+    <section class="result">
+      <h2 id="result-title">Waiting for values</h2>
+      <p id="difference">Enter both totals to compare the offers.</p>
+      <p class="notice">This is a numerical comparison only. It does not guarantee that a trade is fair or safe.</p>
+    </section>
+
+    <p style="margin-top:20px">
+      <a class="btn btn-secondary" href="value-list.html">Open Value List</a>
+    </p>
+  </main>
+
+  <script>
+    const yourInput = document.getElementById("your-value");
+    const theirInput = document.getElementById("their-value");
+
+    function updateCalculator() {
+      const yours = Math.max(0, Number(yourInput.value) || 0);
+      const theirs = Math.max(0, Number(theirInput.value) || 0);
+
+      document.getElementById("your-total").textContent = yours.toLocaleString();
+      document.getElementById("their-total").textContent = theirs.toLocaleString();
+
+      const title = document.getElementById("result-title");
+      const difference = document.getElementById("difference");
+
+      if (!yourInput.value || !theirInput.value) {
+        title.textContent = "Waiting for values";
+        difference.textContent = "Enter both totals to compare the offers.";
+        return;
+      }
+
+      if (yours === theirs) {
+        title.textContent = "Equal Values";
+        difference.textContent = "Both offers have the same entered value.";
+      } else if (yours > theirs) {
+        title.textContent = "Your Offer Is Higher";
+        difference.textContent = "Difference: " + (yours - theirs).toLocaleString();
+      } else {
+        title.textContent = "Their Offer Is Higher";
+        difference.textContent = "Difference: " + (theirs - yours).toLocaleString();
+      }
+    }
+
+    yourInput.addEventListener("input", updateCalculator);
+    theirInput.addEventListener("input", updateCalculator);
+  </script>
+</body>
+</html>

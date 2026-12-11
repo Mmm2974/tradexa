@@ -1,0 +1,489 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0b14">
+  <title>Administration — TRADEXA</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .admin-layout {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 225px 1fr;
+    }
+
+    .admin-sidebar {
+      padding: 25px 17px;
+      background: #10101c;
+      border-right: 1px solid var(--border);
+    }
+
+    .admin-sidebar .brand {
+      margin: 0 8px 40px;
+    }
+
+    .admin-nav {
+      display: grid;
+      gap: 7px;
+    }
+
+    .admin-nav a {
+      padding: 12px;
+      border-radius: 8px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .admin-nav a.active,
+    .admin-nav a:hover {
+      color: white;
+      background: #9065ff20;
+    }
+
+    .admin-main {
+      min-width: 0;
+      padding: 30px;
+    }
+
+    .admin-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .admin-top h1 {
+      font: 800 25px Manrope,sans-serif;
+    }
+
+    .admin-top p {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .admin-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .admin-stat,
+    .admin-panel {
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .admin-stat span {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .admin-stat strong {
+      display: block;
+      font: 800 27px Manrope,sans-serif;
+      margin-top: 8px;
+    }
+
+    .admin-panel {
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+
+    .panel-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .panel-heading h2 {
+      font: 700 15px Manrope,sans-serif;
+    }
+
+    .admin-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      min-width: 500px;
+    }
+
+    .admin-table th,
+    .admin-table td {
+      padding: 13px 10px;
+      border-bottom: 1px solid var(--border);
+      font-size: 11px;
+    }
+
+    .admin-table th {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .admin-table td {
+      color: #e5e1f0;
+    }
+
+    .admin-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .admin-status {
+      color: #b9a1ff;
+      background: #9065ff20;
+      padding: 4px 8px;
+      border-radius: 20px;
+      font-size: 9px;
+    }
+
+    .admin-message {
+      padding: 13px;
+      margin-bottom: 18px;
+      border-radius: 8px;
+      background: #9065ff18;
+      color: #d0c0ff;
+      font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    .admin-message.error {
+      background: #ff55551a;
+      color: #ffaaaa;
+    }
+
+    .admin-empty {
+      padding: 20px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .admin-section {
+      scroll-margin-top: 25px;
+    }
+
+    @media(max-width:800px) {
+      .admin-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .admin-sidebar {
+        padding: 15px;
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .admin-sidebar .brand {
+        margin: 0 0 15px;
+      }
+
+      .admin-nav {
+        display: flex;
+        overflow-x: auto;
+      }
+
+      .admin-nav a {
+        white-space: nowrap;
+      }
+
+      .admin-main {
+        padding: 20px 15px;
+      }
+
+      .admin-grid {
+        grid-template-columns: repeat(2,1fr);
+      }
+    }
+
+    @media(max-width:420px) {
+      .admin-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .admin-top {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <a class="brand" href="index.html">
+        <span class="brand-icon">T</span>
+        <span>TRADEXA</span>
+      </a>
+
+      <nav class="admin-nav">
+        <a class="active" href="#overview">Overview</a>
+        <a href="#members">Members</a>
+        <a href="#roles">Roles</a>
+        <a href="#logs">Audit Logs</a>
+        <a href="profile.html">My Profile</a>
+      </nav>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-top">
+        <div>
+          <span class="section-label">CONTROL CENTER</span>
+          <h1>Administration</h1>
+          <p>TRADEXA platform overview and records.</p>
+        </div>
+        <button class="button button-secondary" id="logoutButton">
+          Log Out
+        </button>
+      </header>
+
+      <div id="adminMessage" class="admin-message">
+        Checking administrator access...
+      </div>
+
+      <div id="adminContent" hidden>
+        <section class="admin-section" id="overview">
+          <div class="admin-grid">
+            <div class="admin-stat">
+              <span>Total Members Loaded</span>
+              <strong id="memberCount">—</strong>
+            </div>
+            <div class="admin-stat">
+              <span>Role Records Loaded</span>
+              <strong id="roleCount">—</strong>
+            </div>
+            <div class="admin-stat">
+              <span>Audit Records Loaded</span>
+              <strong id="logCount">—</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="admin-panel admin-section" id="members">
+          <div class="panel-heading">
+            <h2>Member Directory</h2>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Display Name</th>
+                  <th>Username</th>
+                  <th>Joined</th>
+                </tr>
+              </thead>
+              <tbody id="memberRows">
+                <tr><td colspan="3">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="admin-panel admin-section" id="roles">
+          <div class="panel-heading">
+            <h2>Role Records</h2>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>User ID</th>
+                  <th>Role</th>
+                  <th>Granted</th>
+                </tr>
+              </thead>
+              <tbody id="roleRows">
+                <tr><td colspan="3">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="admin-panel admin-section" id="logs">
+          <div class="panel-heading">
+            <h2>Audit Logs</h2>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Action</th>
+                  <th>Actor</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody id="logRows">
+                <tr><td colspan="3">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+
+  <script>
+    const message = document.getElementById("adminMessage");
+    const content = document.getElementById("adminContent");
+
+    function showError(text) {
+      message.textContent = text;
+      message.className = "admin-message error";
+      content.hidden = true;
+    }
+
+    function safeCell(value) {
+      const td = document.createElement("td");
+      td.textContent = value == null ? "—" : String(value);
+      return td;
+    }
+
+    function addRow(body, values) {
+      const tr = document.createElement("tr");
+      values.forEach(value => tr.appendChild(safeCell(value)));
+      body.appendChild(tr);
+    }
+
+    function emptyRow(body, columns, text) {
+      const tr = document.createElement("tr");
+      const td = document.createElement("td");
+      td.colSpan = columns;
+      td.className = "admin-empty";
+      td.textContent = text;
+      tr.appendChild(td);
+      body.appendChild(tr);
+    }
+
+    async function loadAdmin() {
+      try {
+        const user = await window.TRADEXA.getCurrentUser();
+
+        if (!user) {
+          window.location.href = "auth.html";
+          return;
+        }
+
+        const roles = await window.TRADEXA.getMyRoles();
+
+        if (!roles.some(role =>
+          ["owner", "administrator"].includes(role)
+        )) {
+          showError("Access denied. This page is for authorized administrators only.");
+          return;
+        }
+
+        message.textContent = "Administrator access confirmed.";
+        message.className = "admin-message";
+        content.hidden = false;
+
+        const db = window.tradexaSupabase;
+
+        const [membersResult, rolesResult, logsResult] =
+          await Promise.all([
+            db.from("profiles")
+              .select("id, username, display_name, created_at")
+              .order("created_at", { ascending: false })
+              .limit(100),
+
+            db.from("user_roles")
+              .select("user_id, role, granted_at")
+              .order("granted_at", { ascending: false })
+              .limit(100),
+
+            db.from("audit_logs")
+              .select("action, actor_user_id, created_at")
+              .order("created_at", { ascending: false })
+              .limit(100)
+          ]);
+
+        if (membersResult.error) throw membersResult.error;
+        if (rolesResult.error) throw rolesResult.error;
+        if (logsResult.error) throw logsResult.error;
+
+        const members = membersResult.data || [];
+        const roleRecords = rolesResult.data || [];
+        const logs = logsResult.data || [];
+
+        document.getElementById("memberCount").textContent = members.length;
+        document.getElementById("roleCount").textContent = roleRecords.length;
+        document.getElementById("logCount").textContent = logs.length;
+
+        const memberRows = document.getElementById("memberRows");
+        const roleRows = document.getElementById("roleRows");
+        const logRows = document.getElementById("logRows");
+
+        memberRows.replaceChildren();
+        roleRows.replaceChildren();
+        logRows.replaceChildren();
+
+        members.forEach(member => {
+          addRow(memberRows, [
+            member.display_name || "Unnamed",
+            member.username || "Not set",
+            member.created_at
+              ? new Date(member.created_at).toLocaleDateString()
+              : "—"
+          ]);
+        });
+
+        roleRecords.forEach(record => {
+          addRow(roleRows, [
+            record.user_id,
+            record.role,
+            record.granted_at
+              ? new Date(record.granted_at).toLocaleString()
+              : "—"
+          ]);
+        });
+
+        logs.forEach(log => {
+          addRow(logRows, [
+            log.action,
+            log.actor_user_id || "System",
+            log.created_at
+              ? new Date(log.created_at).toLocaleString()
+              : "—"
+          ]);
+        });
+
+        if (!members.length) emptyRow(memberRows, 3, "No members found.");
+        if (!roleRecords.length) emptyRow(roleRows, 3, "No role records found.");
+        if (!logs.length) emptyRow(logRows, 3, "No audit records found.");
+
+      } catch (error) {
+        showError(error.message || "Unable to load administration data.");
+      }
+    }
+
+    document.getElementById("logoutButton").addEventListener("click", async () => {
+      const { error } = await window.tradexaSupabase.auth.signOut();
+
+      if (error) {
+        showError(error.message);
+        return;
+      }
+
+      window.location.href = "index.html";
+    });
+
+    loadAdmin();
+  </script>
+
+</body>
+</html>
